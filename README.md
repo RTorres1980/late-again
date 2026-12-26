@@ -7,6 +7,10 @@ reported a new late deposit in 2024. The rule "late last year, so late again" ma
 
 ![Share of each method's riskiest 1% that were newly late in 2024](docs/precision.png)
 
+[Interactive report](https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/reports/Late-Again--VmlldzoxODQ3Nzk5Mw==) · [All 23 runs on Weights & Biases](https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again) ·
+[Notebook on Kaggle](https://www.kaggle.com/code/roberttorres1980/which-401-k-plans-will-pay-workers-late) ·
+[Model on Hugging Face](https://huggingface.co/Torres1980/late-again)
+
 This follows [The Seventh Business Day](https://doi.org/10.5281/zenodo.25644405), a report on late deposits, missing
 bonds and fees in small 401(k) plans.
 
