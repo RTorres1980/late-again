@@ -1,0 +1,41 @@
+2020: 513,890 401(k) plans, 4.84% reported late deposits
+2021: 541,518 401(k) plans, 4.84% reported late deposits
+2022: 587,638 401(k) plans, 5.33% reported late deposits
+2023: 636,502 401(k) plans, 5.90% reported late deposits
+2024: 671,686 401(k) plans, 4.76% reported late deposits
+    role         step  plans  late_now  late_next  carried_forward  new_late  new_late_rate  new_late_rate_if_late_now  new_late_rate_if_clean_now
+   train 2021 to 2022 497902     24569      25721             5714     20007       0.040183                   0.364036                    0.023373
+validate 2022 to 2023 543009     29684      31628             6648     24980       0.046003                   0.397487                    0.025678
+    test 2023 to 2024 584775     35341      27985             3504     24481       0.041864                   0.295860                    0.025526
+tune last-year rule {} AP=0.2120 p@1%=0.397
+tune two-year rule {} AP=0.2246 p@1%=0.394
+tune logistic regression {'C': 0.01} AP=0.3131 p@1%=0.555
+tune logistic regression {'C': 0.1} AP=0.3128 p@1%=0.555
+tune logistic regression {'C': 1.0} AP=0.3127 p@1%=0.554
+tune gradient boosting {'learning_rate': 0.03, 'max_leaf_nodes': 7, 'min_samples_leaf': 100, 'max_iter': 300} AP=0.3314 p@1%=0.569
+tune gradient boosting {'learning_rate': 0.03, 'max_leaf_nodes': 7, 'min_samples_leaf': 500, 'max_iter': 300} AP=0.3311 p@1%=0.571
+tune gradient boosting {'learning_rate': 0.03, 'max_leaf_nodes': 15, 'min_samples_leaf': 100, 'max_iter': 300} AP=0.3336 p@1%=0.575
+tune gradient boosting {'learning_rate': 0.03, 'max_leaf_nodes': 15, 'min_samples_leaf': 500, 'max_iter': 300} AP=0.3332 p@1%=0.576
+tune gradient boosting {'learning_rate': 0.03, 'max_leaf_nodes': 31, 'min_samples_leaf': 100, 'max_iter': 300} AP=0.3358 p@1%=0.589
+tune gradient boosting {'learning_rate': 0.03, 'max_leaf_nodes': 31, 'min_samples_leaf': 500, 'max_iter': 300} AP=0.3348 p@1%=0.585
+tune gradient boosting {'learning_rate': 0.08, 'max_leaf_nodes': 7, 'min_samples_leaf': 100, 'max_iter': 150} AP=0.3310 p@1%=0.570
+tune gradient boosting {'learning_rate': 0.08, 'max_leaf_nodes': 7, 'min_samples_leaf': 500, 'max_iter': 150} AP=0.3309 p@1%=0.567
+tune gradient boosting {'learning_rate': 0.08, 'max_leaf_nodes': 15, 'min_samples_leaf': 100, 'max_iter': 150} AP=0.3333 p@1%=0.572
+tune gradient boosting {'learning_rate': 0.08, 'max_leaf_nodes': 15, 'min_samples_leaf': 500, 'max_iter': 150} AP=0.3330 p@1%=0.572
+tune gradient boosting {'learning_rate': 0.08, 'max_leaf_nodes': 31, 'min_samples_leaf': 100, 'max_iter': 150} AP=0.3330 p@1%=0.581
+tune gradient boosting {'learning_rate': 0.08, 'max_leaf_nodes': 31, 'min_samples_leaf': 500, 'max_iter': 150} AP=0.3322 p@1%=0.576
+TEST last-year rule: AP=0.1503 p@1%=0.296 p@5%=0.296
+TEST two-year rule: AP=0.1610 p@1%=0.298 p@5%=0.296
+TEST logistic regression: AP=0.2221 p@1%=0.412 p@5%=0.319
+TEST gradient boosting: AP=0.2475 p@1%=0.443 p@5%=0.328
+              model  average_precision  precision@1%  precision@5%  recall@5%    brier
+     last-year rule           0.150348      0.295860      0.295860   0.353362 0.036414
+      two-year rule           0.160987      0.298011      0.296291   0.353876 0.036270
+logistic regression           0.222081      0.412449      0.318958   0.380948 0.036411
+  gradient boosting           0.247482      0.443057      0.327781   0.391487 0.035718
+                             comparison       diff        low       high
+gradient boosting vs last-year rule @1% 860.808777 795.844341 926.953147
+gradient boosting vs last-year rule @5% 933.339747 858.171133 997.945293
+ gradient boosting vs two-year rule @1% 848.229738 781.009691 913.361032
+ gradient boosting vs two-year rule @5% 920.756304 835.425258 990.590281
+REPORT https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/reports/Late-Again:-which-401(k)-plans-will-be-late-next-year?--VmlldzoxODQ3Nzk5Mw==

@@ -1,0 +1,538 @@
+{
+ "run_date": "2026-12-26",
+ "years": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "target": "new_late",
+ "test_plans": 584775,
+ "test_new_late": 24481,
+ "budgets": {
+  "1%": 5848,
+  "5%": 29239
+ },
+ "champion": "gradient boosting",
+ "best_rule": "two-year rule",
+ "data": [
+  {
+   "role": "train",
+   "step": "2021 to 2022",
+   "plans": 497902,
+   "late_now": 24569,
+   "late_next": 25721,
+   "carried_forward": 5714,
+   "new_late": 20007,
+   "new_late_rate": 0.040182606215681,
+   "new_late_rate_if_late_now": 0.36403598030037854,
+   "new_late_rate_if_clean_now": 0.023372551670811037
+  },
+  {
+   "role": "validate",
+   "step": "2022 to 2023",
+   "plans": 543009,
+   "late_now": 29684,
+   "late_next": 31628,
+   "carried_forward": 6648,
+   "new_late": 24980,
+   "new_late_rate": 0.046002920761902655,
+   "new_late_rate_if_late_now": 0.3974868616089476,
+   "new_late_rate_if_clean_now": 0.025677689572882675
+  },
+  {
+   "role": "test",
+   "step": "2023 to 2024",
+   "plans": 584775,
+   "late_now": 35341,
+   "late_next": 27985,
+   "carried_forward": 3504,
+   "new_late": 24481,
+   "new_late_rate": 0.041863964772775854,
+   "new_late_rate_if_late_now": 0.29586033219207153,
+   "new_late_rate_if_clean_now": 0.0255262688512178
+  }
+ ],
+ "results": {
+  "last-year rule": {
+   "params": {},
+   "validation_average_precision": 0.2120220968249244,
+   "average_precision": 0.150347524175421,
+   "roc_auc": 0.6913462766408977,
+   "brier": 0.036414474764459796,
+   "base_rate": 0.041863964772775854,
+   "precision@1%": 0.29586033219207153,
+   "recall@1%": 0.0706748589787686,
+   "precision@5%": 0.2958603321920715,
+   "recall@5%": 0.3533622095896401,
+   "calibration": [
+    {
+     "predicted": 0.024571837455329003,
+     "actual": 0.017066247135674954,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.024571837455329003,
+     "actual": 0.047487944184137626,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.024571837455329003,
+     "actual": 0.02019562912548309,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.024571837455329003,
+     "actual": 0.024282636205068573,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.024571837455329003,
+     "actual": 0.022316084681418654,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.024571837455329003,
+     "actual": 0.03035381432016006,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.024571837455329003,
+     "actual": 0.01645091232450365,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.024571837455329003,
+     "actual": 0.027292781777450963,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.024571837455329003,
+     "actual": 0.025668211433555074,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.24079060192089105,
+     "actual": 0.18752671990697198,
+     "plans": 58477
+    }
+   ],
+   "first_timers": {
+    "average_precision": 0.0255262688512178,
+    "roc_auc": 0.5,
+    "brier": 0.024875589389042607,
+    "base_rate": 0.0255262688512178,
+    "precision@1%": 0.0255262688512178,
+    "recall@1%": 0.009999381181361183,
+    "precision@5%": 0.0255262688512178,
+    "recall@5%": 0.05000054601644602
+   }
+  },
+  "two-year rule": {
+   "params": {},
+   "validation_average_precision": 0.2245642079757455,
+   "average_precision": 0.16098739146767793,
+   "roc_auc": 0.7095753346292231,
+   "brier": 0.03627023223405641,
+   "base_rate": 0.041863964772775854,
+   "precision@1%": 0.29801133078968667,
+   "recall@1%": 0.07118868765402098,
+   "precision@5%": 0.29629069720633494,
+   "recall@5%": 0.3538762181126599,
+   "calibration": [
+    {
+     "predicted": 0.022861493104518963,
+     "actual": 0.01590341666951674,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.022861493104518963,
+     "actual": 0.04482027429118643,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.022861493104518963,
+     "actual": 0.018673689250658366,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.022861493104518963,
+     "actual": 0.022333185129450393,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.022861493104518963,
+     "actual": 0.028523547316939703,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.022861493104518963,
+     "actual": 0.022367768524377104,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.022861493104518963,
+     "actual": 0.014364621988132086,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.022861493104518963,
+     "actual": 0.025497204028934455,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.022861493104518963,
+     "actual": 0.023445115173487012,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.2566541681710199,
+     "actual": 0.20271217743728304,
+     "plans": 58477
+    }
+   ],
+   "first_timers": {
+    "average_precision": 0.03310153693879372,
+    "roc_auc": 0.5332106463105426,
+    "brier": 0.024721889298099285,
+    "base_rate": 0.0255262688512178,
+    "precision@1%": 0.11703629032258064,
+    "recall@1%": 0.045846515439020186,
+    "precision@5%": 0.05749506036374949,
+    "recall@5%": 0.11262062733068991
+   }
+  },
+  "logistic regression": {
+   "params": {
+    "C": 0.01
+   },
+   "validation_average_precision": 0.31307622033198024,
+   "average_precision": 0.22208141298989004,
+   "roc_auc": 0.781759022242372,
+   "brier": 0.036410629177957135,
+   "base_rate": 0.041863964772775854,
+   "precision@1%": 0.4124487004103967,
+   "recall@1%": 0.09852538703484334,
+   "precision@5%": 0.3189575566879852,
+   "recall@5%": 0.38094849066623093,
+   "calibration": [
+    {
+     "predicted": 0.009479201356384599,
+     "actual": 0.007421594445774479,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.015150398526221699,
+     "actual": 0.01265433154348644,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.01771152304896936,
+     "actual": 0.01568111084510414,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.019877354244550602,
+     "actual": 0.01821197715380143,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.022079304320730263,
+     "actual": 0.020229830021546564,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.02465405021108172,
+     "actual": 0.02291499221916309,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.028177258602540587,
+     "actual": 0.02939617285428459,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.034406615141534314,
+     "actual": 0.03825435641363271,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.04797822764768167,
+     "actual": 0.04822408810301486,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.2717851594797291,
+     "actual": 0.2056535047967577,
+     "plans": 58477
+    }
+   ],
+   "first_timers": {
+    "average_precision": 0.04836482456062539,
+    "roc_auc": 0.6615144078519093,
+    "brier": 0.024651597091572792,
+    "base_rate": 0.0255262688512178,
+    "precision@1%": 0.08536585365853659,
+    "recall@1%": 0.03344028520499109,
+    "precision@5%": 0.06475684333139196,
+    "recall@5%": 0.12684491978609624
+   }
+  },
+  "gradient boosting": {
+   "params": {
+    "learning_rate": 0.03,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 100,
+    "max_iter": 300
+   },
+   "validation_average_precision": 0.3357864241449519,
+   "average_precision": 0.24748193197200236,
+   "roc_auc": 0.8035441965380018,
+   "brier": 0.03571751102101764,
+   "base_rate": 0.041863964772775854,
+   "precision@1%": 0.4430574555403557,
+   "recall@1%": 0.10583717985376415,
+   "precision@5%": 0.3277813878723623,
+   "recall@5%": 0.3914872758465749,
+   "calibration": [
+    {
+     "predicted": 0.0072526154921818235,
+     "actual": 0.00555764561031499,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.011866408672925722,
+     "actual": 0.011149492116693457,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.014678860453842263,
+     "actual": 0.013765860665549438,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.0172782606402873,
+     "actual": 0.01689524265535757,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.01993771654398429,
+     "actual": 0.01884469373097575,
+     "plans": 58478
+    },
+    {
+     "predicted": 0.023020358607942555,
+     "actual": 0.021102313730184518,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.027037133351577942,
+     "actual": 0.024676368486755477,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.033529956719239626,
+     "actual": 0.03305573131316586,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.05050403831394667,
+     "actual": 0.05152453101219283,
+     "plans": 58477
+    },
+    {
+     "predicted": 0.2917697478278713,
+     "actual": 0.22207021564033722,
+     "plans": 58477
+    }
+   ],
+   "first_timers": {
+    "average_precision": 0.0701993969712445,
+    "roc_auc": 0.6999839381124628,
+    "brier": 0.024388510173977026,
+    "base_rate": 0.0255262688512178,
+    "precision@1%": 0.15089188205314888,
+    "recall@1%": 0.05910873440285205,
+    "precision@5%": 0.10447000582411183,
+    "recall@5%": 0.20463458110516933
+   }
+  }
+ },
+ "comparisons": {
+  "gradient boosting vs last-year rule @1%": {
+   "diff": 860.8087773407658,
+   "low": 795.8443408488725,
+   "high": 926.9531468748011
+  },
+  "gradient boosting vs last-year rule @5%": {
+   "diff": 933.3397470360214,
+   "low": 858.171133052713,
+   "high": 997.9452931549799
+  },
+  "gradient boosting vs two-year rule @1%": {
+   "diff": 848.2297375419123,
+   "low": 781.0096913526608,
+   "high": 913.3610324072981
+  },
+  "gradient boosting vs two-year rule @5%": {
+   "diff": 920.7563043839727,
+   "low": 835.4252583282341,
+   "high": 990.590280689814
+  }
+ },
+ "any_late": {
+  "last-year rule": {
+   "average_precision": 0.22102916061845437,
+   "roc_auc": 0.7302190947116615,
+   "brier": 0.03782454387900956,
+   "base_rate": 0.047856012996451626,
+   "precision@1%": 0.39500863020288046,
+   "recall@1%": 0.08254459422642291,
+   "precision@5%": 0.3950086302028805,
+   "recall@5%": 0.412708856119422
+  },
+  "two-year rule": {
+   "average_precision": 0.22616016078328094,
+   "roc_auc": 0.7456377091260981,
+   "brier": 0.03770691181466742,
+   "base_rate": 0.047856012996451626,
+   "precision@1%": 0.3651289166377616,
+   "recall@1%": 0.07630065765580238,
+   "precision@5%": 0.38903039136585965,
+   "recall@5%": 0.4064627340770545
+  },
+  "logistic regression": {
+   "average_precision": 0.2879190092664217,
+   "roc_auc": 0.8090281712348544,
+   "brier": 0.038128867420415484,
+   "base_rate": 0.047856012996451626,
+   "precision@1%": 0.4762311901504788,
+   "recall@1%": 0.09951759871359657,
+   "precision@5%": 0.40507541297581995,
+   "recall@5%": 0.42322672860460964
+  },
+  "gradient boosting": {
+   "average_precision": 0.3125874391214332,
+   "roc_auc": 0.8282240401902013,
+   "brier": 0.03729209840567044,
+   "base_rate": 0.047856012996451626,
+   "precision@1%": 0.49726402188782487,
+   "recall@1%": 0.10391281043416116,
+   "precision@5%": 0.4176955436232429,
+   "recall@5%": 0.4364123637663034
+  }
+ },
+ "importance": [
+  {
+   "feature": "late_now",
+   "share_of_hits_lost": 0.3118609406952965
+  },
+  {
+   "feature": "late_share",
+   "share_of_hits_lost": 0.17024539877300612
+  },
+  {
+   "feature": "log_assets",
+   "share_of_hits_lost": 0.03680981595092025
+  },
+  {
+   "feature": "log_ee_contrib",
+   "share_of_hits_lost": 0.024028629856850715
+  },
+  {
+   "feature": "auto_enroll",
+   "share_of_hits_lost": 0.018404907975460124
+  },
+  {
+   "feature": "log_late_amt",
+   "share_of_hits_lost": 0.014314928425357873
+  },
+  {
+   "feature": "state",
+   "share_of_hits_lost": 0.014314928425357873
+  },
+  {
+   "feature": "late_before_known",
+   "share_of_hits_lost": 0.01329243353783231
+  },
+  {
+   "feature": "late_before",
+   "share_of_hits_lost": 0.012269938650306749
+  },
+  {
+   "feature": "asset_growth",
+   "share_of_hits_lost": 0.012269938650306749
+  },
+  {
+   "feature": "bond_short",
+   "share_of_hits_lost": 0.011247443762781187
+  },
+  {
+   "feature": "er_share",
+   "share_of_hits_lost": 0.009713701431492841
+  },
+  {
+   "feature": "ee_per_participant",
+   "share_of_hits_lost": 0.008179959100204498
+  },
+  {
+   "feature": "qdia",
+   "share_of_hits_lost": 0.007668711656441718
+  },
+  {
+   "feature": "corrective",
+   "share_of_hits_lost": 0.006646216768916155
+  },
+  {
+   "feature": "new_plan",
+   "share_of_hits_lost": 0.006134969325153374
+  },
+  {
+   "feature": "fee_pct",
+   "share_of_hits_lost": 0.002556237218813906
+  },
+  {
+   "feature": "pii_ind",
+   "share_of_hits_lost": 0.0
+  },
+  {
+   "feature": "sector",
+   "share_of_hits_lost": -0.019427402862985683
+  },
+  {
+   "feature": "log_participants",
+   "share_of_hits_lost": -0.029141104294478526
+  }
+ ],
+ "versions": {
+  "python": "3.12.16",
+  "scikit-learn": "1.10.0",
+  "pandas": "3.1.2"
+ },
+ "wandb": {
+  "data": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/wzb8d3no",
+  "last-year rule 1": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/lpmdyx88",
+  "two-year rule 1": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/ewm5btyb",
+  "logistic regression 1": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/o21qyuy9",
+  "logistic regression 2": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/qgdb2x8n",
+  "logistic regression 3": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/7d9qn6yu",
+  "gradient boosting 1": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/6nfzo8iq",
+  "gradient boosting 2": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/q29jxnl2",
+  "gradient boosting 3": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/ob40w4g3",
+  "gradient boosting 4": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/9m9hscvg",
+  "gradient boosting 5": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/7zq0dens",
+  "gradient boosting 6": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/mdsk8hpd",
+  "gradient boosting 7": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/2qkuq2x2",
+  "gradient boosting 8": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/7b8b9ejz",
+  "gradient boosting 9": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/12xbznrp",
+  "gradient boosting 10": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/f5cd6ff1",
+  "gradient boosting 11": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/sib09u7r",
+  "gradient boosting 12": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/v4y9iq88",
+  "TEST last-year rule": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/kv7trxf6",
+  "TEST two-year rule": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/h6iyiq4t",
+  "TEST logistic regression": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/a5b2uujh",
+  "TEST gradient boosting": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/w147w247",
+  "scoreboard": "https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/runs/5ip5an47"
+ }
+}
