@@ -112,6 +112,7 @@ def test_whole_run_on_invented_filings(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("key, ok", [("a1" * 20, True), ("wandb_v1_" + "A9" * 40, True), ("https://wandb.ai/authorize", False),
+                                     ("forge.coreweave.com/wandb/authorize", False), ("coreweave_v1_" + "A9" * 40, True),
                                      ("a1" * 10 + " " + "a1" * 10, False), ("abc", False), ("a-" * 20, False)])
 def test_key_check(key, ok):
     from late_again.checkkey import problem

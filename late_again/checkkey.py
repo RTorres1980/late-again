@@ -6,7 +6,7 @@ import sys
 
 
 def problem(key: str) -> str | None:
-    if re.search(r"https?://|wandb\.ai|coreweave", key):
+    if re.search(r"://|\w\.\w+/", key):
         return "it looks like a web address, not a key"
     if re.search(r"\s", key):
         return "it has spaces or line breaks in the middle"
