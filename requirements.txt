@@ -1,0 +1,6 @@
+pandas>=2.2
+numpy>=2.0
+scikit-learn>=1.6
+joblib>=1.4
+wandb>=0.19
+pytest>=8

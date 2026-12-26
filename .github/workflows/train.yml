@@ -1,0 +1,36 @@
+# Downloads the public filings, trains, tests once and publishes the results to the "results" branch.
+# If the WANDB_API_KEY secret is set, every run is also logged to Weights & Biases.
+name: train
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: form-5500-sf-2020-2024-${{ github.run_id }}
+          restore-keys: form-5500-sf-2020-2024-
+      - run: python -m late_again.download --data data
+      - name: Train and test
+        env:
+          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+        run: python -m late_again.run --data data --out results | tee train.log
+      - name: Publish results
+        run: |
+          mv train.log results/
+          cd results
+          git init -qb results
+          git config user.name "Robert Torres"
+          git config user.email "rob.a.torres@live.com"
+          git add -A
+          git commit -qm "Results from training run"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" results
