@@ -1,0 +1,351 @@
+{
+ "info": {
+  "name": "Late Again Plan Ranking API",
+  "description": "Rank small 401(k) plans by how likely they are to report a new late deposit next year, from numbers on Form 5500-SF.\n\nThis is an API design with a mock server, not a live service. The mock always returns the saved examples. They were computed with the published logistic model for three invented plans.\n\nCompare plans by rank, not by the score itself. A high rank is a reason to ask a question, never evidence of wrongdoing.\n\nBuilt by Robert Torres, Arc Intelligence. Not legal, tax or investment advice.",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{apiKey}}",
+    "type": "string"
+   }
+  ]
+ },
+ "item": [
+  {
+   "name": "Get the model",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const j = pm.response.json();",
+       "pm.test('200 OK', () => pm.response.to.have.status(200));",
+       "pm.test('Model beats the simple rule in the riskiest 1%', () => pm.expect(j.newlyLateInRiskiest1Percent.model).to.be.above(j.newlyLateInRiskiest1Percent.simpleRule));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": {
+     "raw": "{{baseUrl}}/model",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "model"
+     ]
+    },
+    "description": "What the model predicts and how it did on its one test year, beside the simple rule and random picks."
+   },
+   "response": [
+    {
+     "name": "Get the model",
+     "originalRequest": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/model",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "model"
+       ]
+      }
+     },
+     "status": "OK",
+     "code": 200,
+     "_postman_previewlanguage": "json",
+     "header": [
+      {
+       "key": "Content-Type",
+       "value": "application/json"
+      }
+     ],
+     "body": "{\n \"name\": \"late-again\",\n \"type\": \"logistic regression\",\n \"predicts\": \"A new late deposit reported for the following year\",\n \"testYear\": 2024,\n \"plansTested\": 584775,\n \"newlyLateInRiskiest1Percent\": {\n  \"model\": 0.412,\n  \"simpleRule\": 0.296,\n  \"random\": 0.042\n },\n \"newlyLateInRiskiest5Percent\": {\n  \"model\": 0.319,\n  \"simpleRule\": 0.296\n },\n \"status\": \"API design with a mock server. Not a live service.\",\n \"notice\": \"Compare plans by rank, not by the score itself. A high rank is a reason to ask a question, never evidence of wrongdoing.\"\n}"
+    }
+   ]
+  },
+  {
+   "name": "Rank three plans",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const j = pm.response.json();",
+       "pm.test('200 OK', () => pm.response.to.have.status(200));",
+       "pm.test('Every plan is ranked, highest score first', () => {",
+       "  pm.expect(j.ranking.map(p => p.rank)).to.eql([1, 2, 3]);",
+       "  pm.expect(j.ranking.map(p => p.score)).to.eql(j.ranking.map(p => p.score).sort((a, b) => b - a));",
+       "});"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{baseUrl}}/rankings",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "rankings"
+     ]
+    },
+    "description": "Send plans in any order and get them back with the first to look at first.",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"plans\": [\n  {\n   \"planRef\": \"PLAN-C\",\n   \"participants\": 9,\n   \"assetsStart\": 980000,\n   \"assetsEnd\": 1130000,\n   \"employeeContributions\": 54000,\n   \"employerContributions\": 27000,\n   \"adminExpenses\": 2600,\n   \"lateDepositAmount\": 0,\n   \"lateYearBefore\": false,\n   \"fidelityBond\": 100000,\n   \"defaultInvestment\": false,\n   \"autoEnrollment\": false,\n   \"industryCode\": \"541110\",\n   \"state\": \"NJ\"\n  },\n  {\n   \"planRef\": \"PLAN-A\",\n   \"participants\": 38,\n   \"assetsStart\": 1450000,\n   \"assetsEnd\": 1720000,\n   \"employeeContributions\": 212000,\n   \"employerContributions\": 74000,\n   \"adminExpenses\": 8200,\n   \"lateDepositAmount\": 41500,\n   \"lateYearBefore\": true,\n   \"fidelityBond\": 150000,\n   \"defaultInvestment\": true,\n   \"autoEnrollment\": true,\n   \"industryCode\": \"621210\",\n   \"state\": \"UT\"\n  },\n  {\n   \"planRef\": \"PLAN-B\",\n   \"participants\": 17,\n   \"assetsStart\": 610000,\n   \"assetsEnd\": 702000,\n   \"employeeContributions\": 68000,\n   \"employerContributions\": 21000,\n   \"adminExpenses\": 3900,\n   \"lateDepositAmount\": 640,\n   \"lateYearBefore\": false,\n   \"fidelityBond\": 75000,\n   \"defaultInvestment\": true,\n   \"autoEnrollment\": false,\n   \"industryCode\": \"238220\",\n   \"state\": \"TX\"\n  }\n ]\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [
+    {
+     "name": "Rank three plans",
+     "originalRequest": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/rankings",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "rankings"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"plans\": [\n  {\n   \"planRef\": \"PLAN-C\",\n   \"participants\": 9,\n   \"assetsStart\": 980000,\n   \"assetsEnd\": 1130000,\n   \"employeeContributions\": 54000,\n   \"employerContributions\": 27000,\n   \"adminExpenses\": 2600,\n   \"lateDepositAmount\": 0,\n   \"lateYearBefore\": false,\n   \"fidelityBond\": 100000,\n   \"defaultInvestment\": false,\n   \"autoEnrollment\": false,\n   \"industryCode\": \"541110\",\n   \"state\": \"NJ\"\n  },\n  {\n   \"planRef\": \"PLAN-A\",\n   \"participants\": 38,\n   \"assetsStart\": 1450000,\n   \"assetsEnd\": 1720000,\n   \"employeeContributions\": 212000,\n   \"employerContributions\": 74000,\n   \"adminExpenses\": 8200,\n   \"lateDepositAmount\": 41500,\n   \"lateYearBefore\": true,\n   \"fidelityBond\": 150000,\n   \"defaultInvestment\": true,\n   \"autoEnrollment\": true,\n   \"industryCode\": \"621210\",\n   \"state\": \"UT\"\n  },\n  {\n   \"planRef\": \"PLAN-B\",\n   \"participants\": 17,\n   \"assetsStart\": 610000,\n   \"assetsEnd\": 702000,\n   \"employeeContributions\": 68000,\n   \"employerContributions\": 21000,\n   \"adminExpenses\": 3900,\n   \"lateDepositAmount\": 640,\n   \"lateYearBefore\": false,\n   \"fidelityBond\": 75000,\n   \"defaultInvestment\": true,\n   \"autoEnrollment\": false,\n   \"industryCode\": \"238220\",\n   \"state\": \"TX\"\n  }\n ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "status": "OK",
+     "code": 200,
+     "_postman_previewlanguage": "json",
+     "header": [
+      {
+       "key": "Content-Type",
+       "value": "application/json"
+      }
+     ],
+     "body": "{\n \"count\": 3,\n \"ranking\": [\n  {\n   \"rank\": 1,\n   \"planRef\": \"PLAN-A\",\n   \"score\": 0.6442,\n   \"simpleRuleFlag\": true,\n   \"mainReason\": \"Size of the late amount\"\n  },\n  {\n   \"rank\": 2,\n   \"planRef\": \"PLAN-B\",\n   \"score\": 0.2305,\n   \"simpleRuleFlag\": true,\n   \"mainReason\": \"Late deposits reported this year\"\n  },\n  {\n   \"rank\": 3,\n   \"planRef\": \"PLAN-C\",\n   \"score\": 0.0133,\n   \"simpleRuleFlag\": false,\n   \"mainReason\": \"State\"\n  }\n ],\n \"notice\": \"Compare plans by rank, not by the score itself. A high rank is a reason to ask a question, never evidence of wrongdoing.\"\n}"
+    }
+   ]
+  },
+  {
+   "name": "Explain one plan",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const j = pm.response.json();",
+       "pm.test('200 OK', () => pm.response.to.have.status(200));",
+       "pm.test('The parts add up to the score', () => {",
+       "  const e = j.explanation, z = e.baseline + e.allOtherFactors + e.reasons.reduce((t, r) => t + r.effect, 0);",
+       "  pm.expect(1 / (1 + Math.exp(-z))).to.be.closeTo(j.score, 0.0002);",
+       "});"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{baseUrl}}/explanations",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "explanations"
+     ]
+    },
+    "description": "The three facts that moved a plan's score most. Positive effects raise it.",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"planRef\": \"PLAN-A\",\n \"participants\": 38,\n \"assetsStart\": 1450000,\n \"assetsEnd\": 1720000,\n \"employeeContributions\": 212000,\n \"employerContributions\": 74000,\n \"adminExpenses\": 8200,\n \"lateDepositAmount\": 41500,\n \"lateYearBefore\": true,\n \"fidelityBond\": 150000,\n \"defaultInvestment\": true,\n \"autoEnrollment\": true,\n \"industryCode\": \"621210\",\n \"state\": \"UT\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [
+    {
+     "name": "Explain one plan",
+     "originalRequest": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/explanations",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "explanations"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"planRef\": \"PLAN-A\",\n \"participants\": 38,\n \"assetsStart\": 1450000,\n \"assetsEnd\": 1720000,\n \"employeeContributions\": 212000,\n \"employerContributions\": 74000,\n \"adminExpenses\": 8200,\n \"lateDepositAmount\": 41500,\n \"lateYearBefore\": true,\n \"fidelityBond\": 150000,\n \"defaultInvestment\": true,\n \"autoEnrollment\": true,\n \"industryCode\": \"621210\",\n \"state\": \"UT\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "status": "OK",
+     "code": 200,
+     "_postman_previewlanguage": "json",
+     "header": [
+      {
+       "key": "Content-Type",
+       "value": "application/json"
+      }
+     ],
+     "body": "{\n \"planRef\": \"PLAN-A\",\n \"score\": 0.6442,\n \"simpleRuleFlag\": true,\n \"explanation\": {\n  \"baseline\": -3.4595,\n  \"reasons\": [\n   {\n    \"factor\": \"Size of the late amount\",\n    \"effect\": 1.5405\n   },\n   {\n    \"factor\": \"Late deposits reported this year\",\n    \"effect\": 1.4077\n   },\n   {\n    \"factor\": \"Late deposits reported the year before\",\n    \"effect\": 0.6657\n   }\n  ],\n  \"allOtherFactors\": 0.4391\n },\n \"notice\": \"Compare plans by rank, not by the score itself. A high rank is a reason to ask a question, never evidence of wrongdoing.\"\n}"
+    }
+   ]
+  },
+  {
+   "name": "Leave out a required field (422)",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const j = pm.response.json();",
+       "pm.test('422 and names the field', () => {",
+       "  pm.response.to.have.status(422);",
+       "  pm.expect(j.field).to.eql('employeeContributions');",
+       "});"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "x-mock-response-code",
+      "value": "422"
+     }
+    ],
+    "url": {
+     "raw": "{{baseUrl}}/explanations",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "explanations"
+     ]
+    },
+    "description": "Shows the error for a missing field.",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"planRef\": \"PLAN-A\",\n \"participants\": 38,\n \"assetsStart\": 1450000,\n \"assetsEnd\": 1720000,\n \"employerContributions\": 74000,\n \"adminExpenses\": 8200,\n \"lateDepositAmount\": 41500,\n \"lateYearBefore\": true,\n \"fidelityBond\": 150000,\n \"defaultInvestment\": true,\n \"autoEnrollment\": true,\n \"industryCode\": \"621210\",\n \"state\": \"UT\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [
+    {
+     "name": "Leave out a required field (422)",
+     "originalRequest": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "x-mock-response-code",
+        "value": "422"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/explanations",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "explanations"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"planRef\": \"PLAN-A\",\n \"participants\": 38,\n \"assetsStart\": 1450000,\n \"assetsEnd\": 1720000,\n \"employerContributions\": 74000,\n \"adminExpenses\": 8200,\n \"lateDepositAmount\": 41500,\n \"lateYearBefore\": true,\n \"fidelityBond\": 150000,\n \"defaultInvestment\": true,\n \"autoEnrollment\": true,\n \"industryCode\": \"621210\",\n \"state\": \"UT\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "status": "Unprocessable Entity",
+     "code": 422,
+     "_postman_previewlanguage": "json",
+     "header": [
+      {
+       "key": "Content-Type",
+       "value": "application/json"
+      }
+     ],
+     "body": "{\n \"error\": \"missing_field\",\n \"field\": \"employeeContributions\",\n \"message\": \"employeeContributions is required. Use the amount participants contributed for the year.\"\n}"
+    }
+   ]
+  }
+ ]
+}

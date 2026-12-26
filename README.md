@@ -9,7 +9,8 @@ reported a new late deposit in 2024. The rule "late last year, so late again" ma
 
 [Interactive report](https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again/reports/Late-Again--VmlldzoxODQ3Nzk5Mw==) · [All 23 runs on Weights & Biases](https://forge.coreweave.com/wandb/rtorres1980-arc-intelligence/late-again) ·
 [Notebook on Kaggle](https://www.kaggle.com/code/roberttorres1980/which-401-k-plans-will-pay-workers-late) ·
-[Model on Hugging Face](https://huggingface.co/Torres1980/late-again)
+[Model on Hugging Face](https://huggingface.co/Torres1980/late-again) ·
+[API design on Postman](https://www.postman.com/rtorres1980)
 
 This follows [The Seventh Business Day](https://doi.org/10.5281/zenodo.25644405), a report on late deposits, missing
 bonds and fees in small 401(k) plans.
@@ -67,6 +68,12 @@ python -m late_again.run --data data --out results
 Set `WANDB_API_KEY` to log every run to Weights & Biases. The `train` workflow does the same on GitHub and publishes its
 output to the [`results`](../../tree/results) branch. The figures above are saved in
 [docs/results-2024.json](docs/results-2024.json).
+
+## API design
+
+`api/` holds an OpenAPI design for ranking plans, with a Postman collection and mock server. It is not a live service. Every
+example is computed from the published logistic model by `python -m api.build`, for invented plans, and a test checks that they
+match.
 
 ## Data
 

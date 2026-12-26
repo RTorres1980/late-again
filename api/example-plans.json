@@ -1,0 +1,50 @@
+[
+ {
+  "planRef": "PLAN-A",
+  "participants": 38,
+  "assetsStart": 1450000,
+  "assetsEnd": 1720000,
+  "employeeContributions": 212000,
+  "employerContributions": 74000,
+  "adminExpenses": 8200,
+  "lateDepositAmount": 41500,
+  "lateYearBefore": true,
+  "fidelityBond": 150000,
+  "defaultInvestment": true,
+  "autoEnrollment": true,
+  "industryCode": "621210",
+  "state": "UT"
+ },
+ {
+  "planRef": "PLAN-B",
+  "participants": 17,
+  "assetsStart": 610000,
+  "assetsEnd": 702000,
+  "employeeContributions": 68000,
+  "employerContributions": 21000,
+  "adminExpenses": 3900,
+  "lateDepositAmount": 640,
+  "lateYearBefore": false,
+  "fidelityBond": 75000,
+  "defaultInvestment": true,
+  "autoEnrollment": false,
+  "industryCode": "238220",
+  "state": "TX"
+ },
+ {
+  "planRef": "PLAN-C",
+  "participants": 9,
+  "assetsStart": 980000,
+  "assetsEnd": 1130000,
+  "employeeContributions": 54000,
+  "employerContributions": 27000,
+  "adminExpenses": 2600,
+  "lateDepositAmount": 0,
+  "lateYearBefore": false,
+  "fidelityBond": 100000,
+  "defaultInvestment": false,
+  "autoEnrollment": false,
+  "industryCode": "541110",
+  "state": "NJ"
+ }
+]

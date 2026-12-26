@@ -117,3 +117,11 @@ def test_whole_run_on_invented_filings(tmp_path, monkeypatch):
 def test_key_check(key, ok):
     from late_again.checkkey import problem
     assert (problem(key) is None) == ok
+
+
+def test_api_examples_come_from_the_published_model():
+    from api import build
+    here = build.HERE
+    assert json.loads((here / "openapi.json").read_text()) == json.loads(json.dumps(build.spec()))
+    assert json.loads((here / "collection.json").read_text()) == json.loads(json.dumps(build.collection()))
+    assert [p["planRef"] for p in build.RANKED["ranking"]] == ["PLAN-A", "PLAN-B", "PLAN-C"]
