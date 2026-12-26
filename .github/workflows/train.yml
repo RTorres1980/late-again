@@ -9,6 +9,9 @@ jobs:
   train:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash  # fail the step when a piped command fails
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +27,10 @@ jobs:
         env:
           WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
         run: python -m late_again.run --data data --out results | tee train.log
+      - name: Write the Weights & Biases report
+        env:
+          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+        run: python -m late_again.report results/results.json | tee -a train.log
       - name: Publish results
         run: |
           mv train.log results/
