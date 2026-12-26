@@ -109,3 +109,10 @@ def test_whole_run_on_invented_filings(tmp_path, monkeypatch):
     params = r["results"]["logistic regression"]["params"]
     fitted = run.BUILDERS["logistic regression"](**params).fit(both, both["new_late"].to_numpy())
     np.testing.assert_allclose(1 / (1 + np.exp(-z)), fitted.score(test), rtol=1e-6)
+
+
+@pytest.mark.parametrize("key, ok", [("a1" * 20, True), ("wandb_v1_" + "A9" * 40, True), ("https://wandb.ai/authorize", False),
+                                     ("a1" * 10 + " " + "a1" * 10, False), ("abc", False), ("a-" * 20, False)])
+def test_key_check(key, ok):
+    from late_again.checkkey import problem
+    assert (problem(key) is None) == ok

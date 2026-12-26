@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt
+      - name: Check the Weights & Biases key
+        env:
+          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+        run: python -m late_again.checkkey
       - uses: actions/cache@v4
         with:
           path: data
@@ -24,12 +28,8 @@ jobs:
           restore-keys: form-5500-sf-2020-2024-
       - run: python -m late_again.download --data data
       - name: Train and test
-        env:
-          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
         run: python -m late_again.run --data data --out results | tee train.log
       - name: Write the Weights & Biases report
-        env:
-          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
         run: python -m late_again.report results/results.json | tee -a train.log
       - name: Publish results
         run: |
